@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PG指名フローチャート（TGOO）</title>
+<title>PG指名フローチャート</title>
 
 <style>
 body {
@@ -49,7 +49,7 @@ footer { margin-top:32px; font-size:12px; color:#777; text-align:center; }
 
 <body>
 <div class="wrap">
-<h1>PG指名フローチャート（TGOO）</h1>
+<h1>PG指名フローチャート</h1>
 <div class="sub">5つの質問で、あなたに合うPGをご提案します</div>
 
 <div id="card" class="card"></div>
@@ -65,7 +65,7 @@ footer { margin-top:32px; font-size:12px; color:#777; text-align:center; }
 const card = document.getElementById("card");
 const result = document.getElementById("result");
 
-/* ===== TGOO結果データ（順番修正済み） ===== */
+/* ===== 結果データ ===== */
 const results = {
 
 A:{
@@ -73,10 +73,9 @@ A:{
   sub:"笑顔と空気感を大切に、一緒に場を楽しむPGタイプ",
   recommend:"みんなとの時間が何より大事な方へ。",
   photographers:[
-    {name:"HAYATO", url:"https://doc.la-viephoto.com/shop/tgoo/pg/hayato.html", tags:["#ハートフル","#おしゃれ","#ハッピー","#エモーショナル"]},
-    {name:"Kenji", url:"https://doc.la-viephoto.com/shop/tgoo/pg/kenji.html", tags:["#ハッピー","#ドキュメンタリー","#フレンドリー","#アットホーム"]},
-    {name:"zaki", url:"https://doc.la-viephoto.com/shop/tgoo/pg/zaki.html", tags:["#しっとり","#フレンドリー","#大人っぽさ","#アットホーム"]},
-    {name:"hassy", url:"https://doc.la-viephoto.com/shop/tgoo/pg/hassy.html", tags:["#アーティスティック","#モード","#フレンドリー","#ハートフル"]}
+    {name:"HAYATO", url:"https://www.la-viephoto.com/photo_g/hayato", tags:["#ハートフル","#おしゃれ","#ハッピー","#エモーショナル"]},
+    {name:"Kenji", url:"https://www.instagram.com/knjtkd?igshid=YmMyMTA2M2Y%3D", tags:["#ハッピー","#ドキュメンタリー","#フレンドリー","#アットホーム"]},
+    {name:"zaki", url:"https://www.instagram.com/y.yamasaki_", tags:["#しっとり","#フレンドリー","#大人っぽさ","#アットホーム"]}
   ]
 },
 
@@ -85,10 +84,9 @@ B:{
   sub:"無理せず、いつもの自分たちで過ごせるPGタイプ",
   recommend:"リラックスして撮影したい方へ。",
   photographers:[
-    {name:"ATSUSHI", url:"https://doc.la-viephoto.com/shop/tgoo/pg/atsushi.html", tags:["#温かさ","#空気感","#ふたりらしさ","#寄り添う"]},
-    {name:"mana", url:"https://doc.la-viephoto.com/shop/tgoo/pg/mana.html", tags:["#王道","#ナチュラル","#ポージング","#フレンドリー"]},
-    {name:"Katsuo", url:"https://doc.la-viephoto.com/shop/tgoo/pg/katsuo.html", tags:["#フレンドリー","#ポージング","#シャープ","#鮮やかさ"]},
-    {name:"TSUBAI", url:"https://doc.la-viephoto.com/shop/tgoo/pg/tsubai.html", tags:["#自然体","#いつものふたり","#笑顔","#安心感"]}
+    {name:"ATSUSHI", url:"https://www.instagram.com/atsushinomoto_photography", tags:["#温かさ","#空気感","#ふたりらしさ","#寄り添う"]},
+    {name:"mana", url:"https://www.instagram.com/mana___photography", tags:["#王道","#ナチュラル","#ポージング","#フレンドリー"]},
+    {name:"Katsuo", url:"https://www.instagram.com/katsuo_jiffy", tags:["#フレンドリー","#ポージング","#シャープ","#鮮やかさ"]}
   ]
 },
 
@@ -97,10 +95,8 @@ C:{
   sub:"特別な一日を“作品”として残したいあなたへ",
   recommend:"世界観や演出を楽しみたい方へ。",
   photographers:[
-    {name:"Naoya", url:"https://doc.la-viephoto.com/shop/tgoo/pg/naoya.html", tags:["#モード","#シック","#大人っぽい","#非日常"]},
-    {name:"coge", url:"https://doc.la-viephoto.com/shop/tgoo/pg/coge.html", tags:["#大人っぽい","#しっとり","#美しさ","#フレンドリー"]},
-    {name:"kaneda", url:"https://doc.la-viephoto.com/shop/tgoo/pg/kaneda.html", tags:["#きれいめ","#ポージング","#繊細な光","#親しみやすさ"]},
-    {name:"TAIHEI", url:"https://doc.la-viephoto.com/shop/tgoo/pg/taihei.html", tags:["#エモーショナル","#おしゃれ","#空気感","#しっとり"]}
+    {name:"Naoya", url:"https://www.instagram.com/naoya_sugimoto_photograph", tags:["#モード","#シック","#大人っぽい","#非日常"]},
+    {name:"coge", url:"https://www.instagram.com/cogeimg", tags:["#大人っぽい","#しっとり","#美しさ","#フレンドリー"]}
   ]
 },
 
@@ -109,10 +105,10 @@ D:{
   sub:"穏やかに過ごしたいあなたへ",
   recommend:"丁寧に寄り添ってほしい方へ。",
   photographers:[
-    {name:"Tommy", url:"https://doc.la-viephoto.com/shop/tgoo/pg/tommy.html", tags:["#穏やか","#ポージング","#透明感","#安心感"]},
-    {name:"Imani", url:"https://doc.la-viephoto.com/shop/tgoo/pg/imani.html", tags:["#やわらかさ","#あたたかさ","#ふんわり","#穏やか"]},
-    {name:"chifuyu", url:"https://doc.la-viephoto.com/shop/tgoo/pg/chifuyu.html", tags:["#穏やか","#ポージング","#透明感","#安心感"]},
-    {name:"DOIKE", url:"https://doc.la-viephoto.com/shop/tgoo/pg/doike.html", tags:["#やわらかさ","#あたたかさ","#ふんわり","#穏やか"]}
+    {name:"Tommy", url:"https://www.instagram.com/photographer_tommy", tags:["#穏やか","#ポージング","#透明感","#安心感"]},
+    {name:"Imani", url:"https://www.instagram.com/imani_photography7", tags:["#やわらかさ","#あたたかさ","#ふんわり","#穏やか"]},
+    {name:"chifuyu", url:"https://www.instagram.com/chifuyu_photography", tags:["#穏やか","#ポージング","#透明感","#安心感"]},
+    {name:"DOIKE", url:"https://www.instagram.com/haleru_doike_wedding", tags:["#やわらかさ","#あたたかさ","#ふんわり","#穏やか"]}
   ]
 }
 
