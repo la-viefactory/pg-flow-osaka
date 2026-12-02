@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VG診断（大阪店）</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  text-align: center;
+  padding: 16px;
+}
+
+h2 {
+  margin: 12px 0;
+}
+
+.result-subtitle{
+  color:#666;
+  margin-top:-4px;
+  margin-bottom:16px;
+}
+
+button {
+  display: block;
+  margin: 8px auto;
+  padding: 14px;
+  width: 90%;
+  max-width: 320px;
+  font-size: 14px;
+}
+
+.reset-btn {
+  background: none;
+  border: none;
+  color: #555;
+  text-decoration: underline;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.top-btn {
+  background: #555;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  width: auto;
+  display: inline-block;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+.result-member{
+  margin:8px 0;
+}
+
+.result-member a{
+  color:#0066cc;
+  text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+// ===== 質問データ（京都版と同一） =====
+const questions = [
+
+  {
+    q: "映像の軸はどちらが近い？",
+    a: [
+      { text: "感動・ストーリー性", next: 1 },
+      { text: "楽しさ・雰囲気", next: 2 }
+    ]
+  },
+
+  {
+    q: "どんなテイストにしたい？",
+    a: [
+      { text: "シネマティック・エモい", next: 3 },
+      { text: "ナチュラル・明るい", next: 4 }
+    ]
+  },
+
+  {
+    q: "どんなビデオグラファーがいい？",
+    a: [
+      { text: "落ち着いて見守る", next: 3 },
+      { text: "一緒に楽しむ", next: 4 }
+    ]
+  },
+
+  {
+    q: "映像へのこだわりは？",
+    a: [
+      { text: "世界観や演出をしっかり作り込みたい", next: 5 },
+      { text: "自然さも残しつつ綺麗にまとめたい", next: 6 }
+    ]
+  },
+
+  {
+    q: "当日の過ごし方の理想は？",
+    a: [
+      { text: "落ち着いた空気でゆったり過ごしたい", next: 7 },
+      { text: "みんなで楽しくワイワイ過ごしたい", next: 8 }
+    ]
+  },
+
+  {
+    q: "どちらの型がお好み？",
+    a: [
+      { text: "シネマティック没入型", result: "A" },
+      { text: "ナチュラルストーリー型", result: "B" }
+    ]
+  },
+
+  {
+    q: "どちらの型がお好み？",
+    a: [
+      { text: "ドキュメンタリー空気型", result: "C" },
+      { text: "エンタメ盛り上げ型", result: "D" }
+    ]
+  },
+
+  {
+    q: "どちらの型がお好み？",
+    a: [
+      { text: "シネマティック没入型", result: "A" },
+      { text: "ドキュメンタリー空気型", result: "C" }
+    ]
+  },
+
+  {
+    q: "どちらの型がお好み？",
+    a: [
+      { text: "ナチュラルストーリー型", result: "B" },
+      { text: "エンタメ盛り上げ型", result: "D" }
+    ]
+  }
+
+];
+
+// ===== 大阪版結果 =====
+const results = {
+
+  A:{
+    title:"Dramatic",
+    subtitle:"ドラマチック・非日常感",
+    members:["tokky","takeki"]
+  },
+
+  B:{
+    title:"Natural",
+    subtitle:"ナチュラル・自然体",
+    members:["yuki","kazuma","shotyy"]
+  },
+
+  C:{
+    title:"Comfort",
+    subtitle:"寄り添う安心感",
+    members:["zono","kazuki","tamo","meisei"]
+  },
+
+  D:{
+    title:"Live & Tension",
+    subtitle:"ライブ感・温度感重視",
+    members:["RYO","anri","kose","tyler"]
+  }
+
+};
+
+// ===== URL =====
+const urlMap = {
+
+  "RYO":"https://www.la-viephoto.com/photo_g/ryo-vg",
+  "anri":"https://www.instagram.com/anri_charpentier/",
+  "kose":"https://www.la-viephoto.com/photo_g/kose",
+  "tyler":"https://www.instagram.com/tyler__wedding/",
+
+  "yuki":"https://www.instagram.com/yuki.tan2525/",
+  "kazuma":"https://www.instagram.com/kazumagraphy/",
+  "shotyy":"https://www.instagram.com/atohs_create",
+
+  "tokky":"https://www.instagram.com/tokiograph",
+  "takeki":"https://www.instagram.com/takeki_laviemovie/",
+
+  "zono":"https://www.instagram.com/zonofactory/",
+  "kazuki":"https://www.instagram.com/kazuki_asd/",
+  "tamo":"https://www.instagram.com/mrsta.gram/",
+  "meisei":"https://www.instagram.com/meisei_wedding"
+
+};
+
+// ===== 質問表示 =====
+function showQuestion(i){
+
+  const app = document.getElementById("app");
+  const q = questions[i];
+
+  app.innerHTML = "<h2>" + q.q + "</h2>";
+
+  q.a.forEach(choice => {
+
+    const btn = document.createElement("button");
+    btn.textContent = choice.text;
+
+    btn.onclick = () => {
+
+      if(choice.next !== undefined){
+        showQuestion(choice.next);
+      }else{
+        showResult(choice.result);
+      }
+
+    };
+
+    app.appendChild(btn);
+
+  });
+
+  const reset = document.createElement("button");
+  reset.textContent = "↺ 最初に戻る";
+  reset.className = "reset-btn";
+  reset.onclick = () => location.reload();
+  app.appendChild(reset);
+
+  if(i === 0){
+
+    const top = document.createElement("button");
+    top.textContent = "← PG / VG選択に戻る";
+    top.className = "top-btn";
+    top.onclick = () => location.href = "../select/";
+    app.appendChild(top);
+
+  }
+
+}
+
+// ===== 結果表示 =====
+function showResult(key){
+
+  const app = document.getElementById("app");
+  const data = results[key];
+
+  app.innerHTML =
+    "<h2>" + data.title + "</h2>" +
+    "<div class='result-subtitle'>" + data.subtitle + "</div>";
+
+  data.members.forEach(name => {
+
+    const div = document.createElement("div");
+    div.className = "result-member";
+
+    const a = document.createElement("a");
+    a.textContent = name;
+    a.href = urlMap[name];
+    a.target = "_blank";
+
+    div.appendChild(a);
+    app.appendChild(div);
+
+  });
+
+  const reset = document.createElement("button");
+  reset.textContent = "↺ 最初に戻る";
+  reset.className = "reset-btn";
+  reset.onclick = () => location.reload();
+  app.appendChild(reset);
+
+  const top = document.createElement("button");
+  top.textContent = "← PG / VG選択に戻る";
+  top.className = "top-btn";
+  top.onclick = () => location.href = "../select/";
+  app.appendChild(top);
+
+}
+
+// 初期表示
+showQuestion(0);
+
+</script>
+
+</body>
+</html>
