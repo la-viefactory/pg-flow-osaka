@@ -40,17 +40,6 @@ button {
   cursor: pointer;
 }
 
-.top-btn {
-  background: #555;
-  color: #fff;
-  border: none;
-  padding: 10px 16px;
-  width: auto;
-  display: inline-block;
-  margin-top: 30px;
-  cursor: pointer;
-}
-
 .result-member{
   margin:8px 0;
 }
@@ -68,7 +57,6 @@ button {
 
 <script>
 
-// ===== 質問データ（京都版と同一） =====
 const questions = [
 
   {
@@ -145,7 +133,6 @@ const questions = [
 
 ];
 
-// ===== 大阪版結果 =====
 const results = {
 
   A:{
@@ -174,7 +161,6 @@ const results = {
 
 };
 
-// ===== URL =====
 const urlMap = {
 
   "RYO":"https://www.la-viephoto.com/photo_g/ryo-vg",
@@ -196,7 +182,6 @@ const urlMap = {
 
 };
 
-// ===== 質問表示 =====
 function showQuestion(i){
 
   const app = document.getElementById("app");
@@ -229,19 +214,8 @@ function showQuestion(i){
   reset.onclick = () => location.reload();
   app.appendChild(reset);
 
-  if(i === 0){
-
-    const top = document.createElement("button");
-    top.textContent = "← PG / VG選択に戻る";
-    top.className = "top-btn";
-    top.onclick = () => location.href = "../select/";
-    app.appendChild(top);
-
-  }
-
 }
 
-// ===== 結果表示 =====
 function showResult(key){
 
   const app = document.getElementById("app");
@@ -272,15 +246,8 @@ function showResult(key){
   reset.onclick = () => location.reload();
   app.appendChild(reset);
 
-  const top = document.createElement("button");
-  top.textContent = "← PG / VG選択に戻る";
-  top.className = "top-btn";
-  top.onclick = () => location.href = "../select/";
-  app.appendChild(top);
-
 }
 
-// 初期表示
 showQuestion(0);
 
 </script>
